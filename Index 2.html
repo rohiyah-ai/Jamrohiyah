@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Awan Biru Cerah</title>
+    <style>
+        :root {
+            --sky-blue: #87CEEB;
+            --cloud-white: #ffffff;
+            --sun-yellow: #FFD700;
+            --text-color: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(180deg, #a5e1ff 0%, #e0f4ff 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ornamen Awan Animasi */
+        .cloud-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: var(--cloud-white);
+            border-radius: 50px;
+            opacity: 0.8;
+            animation: move linear infinite;
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: var(--cloud-white);
+            border-radius: 50%;
+        }
+
+        .c1 { width: 120px; height: 40px; top: 10%; left: -150px; animation-duration: 25s; }
+        .c1::before { width: 50px; height: 50px; top: -25px; left: 15px; }
+        .c1::after { width: 70px; height: 70px; top: -35px; left: 40px; }
+
+        .c2 { width: 180px; height: 60px; top: 25%; left: -200px; animation-duration: 35s; animation-delay: 2s; }
+        .c2::before { width: 80px; height: 80px; top: -40px; left: 25px; }
+        .c2::after { width: 100px; height: 100px; top: -50px; left: 65px; }
+
+        .c3 { width: 100px; height: 35px; top: 70%; left: -100px; animation-duration: 20s; animation-delay: 5s; }
+        .c3::before { width: 45px; height: 45px; top: -20px; left: 10px; }
+        .c3::after { width: 55px; height: 55px; top: -25px; left: 35px; }
+
+        @keyframes move {
+            from { transform: translateX(-10vw); }
+            to { transform: translateX(110vw); }
+        }
+
+        /* Kontainer Utama Jam */
+        .clock-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Jam Analog */
+        .analog-clock {
+            width: 320px;
+            height: 320px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border: 8px solid var(--cloud-white);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .analog-clock::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #ff7675;
+            border-radius: 50%;
+            z-index: 100;
+        }
+
+        /* Penanda Angka */
+        .number {
+            position: absolute;
+            font-weight: bold;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 0px white;
+        }
+
+        /* Jarum Jam */
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 10px;
+            z-index: 10;
+        }
+
+        .hour-hand {
+            width: 8px;
+            height: 80px;
+            background: #2d3436;
+            transform: translateX(-50%);
+        }
+
+        .min-hand {
+            width: 6px;
+            height: 110px;
+            background: #636e72;
+            transform: translateX(-50%);
+        }
+
+        .second-hand {
+            width: 3px;
+            height: 130px;
+            background: #ff7675;
+            transform: translateX(-50%);
+        }
+
+        /* Jam Digital */
+        .digital-clock {
+            background: var(--cloud-white);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3498db;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 4px solid #b3e5fc;
+        }
+
+        .date-display {
+            font-size: 1.1rem;
+            color: #5d6d7e;
+            margin-top: -10px;
+            background: rgba(255,255,255,0.6);
+            padding: 5px 20px;
+            border-radius: 20px;
+        }
+
+        /* Wajah Awan Lucu di Tengah Jam */
+        .cloud-face {
+            position: absolute;
+            bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.6;
+        }
+        .eyes {
+            display: flex;
+            gap: 20px;
+        }
+        .eye {
+            width: 8px;
+            height: 8px;
+            background: #2c3e50;
+            border-radius: 50%;
+        }
+        .smile {
+            width: 20px;
+            height: 10px;
+            border-bottom: 3px solid #2c3e50;
+            border-radius: 50%;
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Awan -->
+    <div class="cloud-container">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+        <div class="cloud c1" style="top: 40%; animation-delay: 10s;"></div>
+        <div class="cloud c2" style="top: 80%; animation-delay: 15s;"></div>
+    </div>
+
+    <div class="clock-wrapper">
+        <!-- Jam Analog -->
+        <div class="analog-clock">
+            <!-- Penanda Jam -->
+            <div class="number" style="top: 10px; left: 50%; transform: translateX(-50%);">12</div>
+            <div class="number" style="right: 15px; top: 50%; transform: translateY(-50%);">3</div>
+            <div class="number" style="bottom: 10px; left: 50%; transform: translateX(-50%);">6</div>
+            <div class="number" style="left: 15px; top: 50%; transform: translateY(-50%);">9</div>
+
+            <!-- Wajah Lucu -->
+            <div class="cloud-face">
+                <div class="eyes">
+                    <div class="eye"></div>
+                    <div class="eye"></div>
+                </div>
+                <div class="smile"></div>
+            </div>
+
+            <!-- Jarum -->
+            <div class="hand hour-hand" id="hour"></div>
+            <div class="hand min-hand" id="min"></div>
+            <div class="hand second-hand" id="sec"></div>
+        </div>
+
+        <!-- Jam Digital -->
+        <div class="digital-clock" id="digital">00:00:00</div>
+        
+        <!-- Tanggal -->
+        <div class="date-display" id="date">Memuat Tanggal...</div>
+    </div>
+
+    <script>
+        const hourHand = document.getElementById('hour');
+        const minHand = document.getElementById('min');
+        const secHand = document.getElementById('sec');
+        const digitalDisplay = document.getElementById('digital');
+        const dateDisplay = document.getElementById('date');
+
+        function updateClock() {
+            const now = new Date();
+
+            // Logika Jam Analog
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours();
+
+            const secDeg = (seconds / 60) * 360;
+            const minDeg = (minutes / 60) * 360 + (seconds / 60) * 6;
+            const hourDeg = (hours / 12) * 360 + (minutes / 60) * 30;
+
+            secHand.style.transform = `translateX(-50%) rotate(${secDeg}deg)`;
+            minHand.style.transform = `translateX(-50%) rotate(${minDeg}deg)`;
+            hourHand.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+
+            // Logika Jam Digital
+            const h = String(hours).padStart(2, '0');
+            const m = String(minutes).padStart(2, '0');
+            const s = String(seconds).padStart(2, '0');
+            digitalDisplay.textContent = `${h}:${m}:${s}`;
+
+            // Format Tanggal Indonesia
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateDisplay.textContent = now.toLocaleDateString('id-ID', options);
+        }
+
+        // Jalankan setiap detik
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
